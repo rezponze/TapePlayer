@@ -6,16 +6,21 @@
 
 An MP3 player but the albums are tapes.
 
-A Mac app that plays albums as cassette tapes. The reels turn, the tape winds from one side to the other as the album goes on, and the tape remembers where you stopped it.
+A Mac and Windows app that plays albums as cassette tapes. The reels turn, the tape winds from one side to the other as the album goes on, and the tape remembers where you stopped it.
 
 ## Download
 
-Get the app from [Releases](https://github.com/rezponze/TapePlayer/releases). It needs a Mac with Apple silicon (M1 or later).
+| Computer | Download |
+| --- | --- |
+| Mac with Apple silicon (M1 or later) | [TapePlayer-1.0.0-mac-arm64.zip](https://github.com/rezponze/TapePlayer/releases/download/v1.0.0/TapePlayer-1.0.0-mac-arm64.zip) |
+| Mac with an Intel processor | [TapePlayer-1.0.0-mac-intel.zip](https://github.com/rezponze/TapePlayer/releases/download/v1.0.0/TapePlayer-1.0.0-mac-intel.zip) |
+| Windows 10 or 11, 64-bit | [TapePlayer-1.0.0-windows-x64.zip](https://github.com/rezponze/TapePlayer/releases/download/v1.0.0/TapePlayer-1.0.0-windows-x64.zip) |
 
-The app is not notarized by Apple, so macOS blocks it the first time:
+The app is not signed with a paid certificate, so your computer warns you the first time.
 
-1. Unzip it, move TapePlayer to Applications and try to open it.
-2. Go to System Settings > Privacy & Security, scroll down and click Open Anyway.
+**Mac:** unzip it, move TapePlayer to Applications and try to open it. Then go to System Settings > Privacy & Security, scroll down and click Open Anyway.
+
+**Windows:** right-click the zip, choose Extract All, and open `TapePlayer.exe` in the extracted folder. If Windows shows a blue warning, click More info, then Run anyway. Keep the other files in the folder next to it.
 
 No music is included. Make a folder for your albums (see [Add an album](#add-an-album)), then pick it with File > Choose Albums Folder.
 
@@ -24,7 +29,8 @@ No music is included. Make a folder for your albums (see [Add an album](#add-an-
     npm install
     npm start
 
-`npm run package` builds a double-clickable app at `dist/TapePlayer-darwin-<arch>/TapePlayer.app`.
+`npm run package` builds a double-clickable app for your computer in `dist`. Add `-- win32 x64` for Windows or `-- darwin x64` for Intel Macs. `npm test -- <path to the built app's executable>` checks that it plays.
+
 The app uses the nearest `albums` folder above it. If you move it elsewhere, use File > Choose Albums Folder.
 
 ## Add an album
@@ -51,7 +57,7 @@ Without `album.json`, tracks sort by their track number tag, then by file name. 
 | --- | --- |
 | Space | Play or stop |
 | ← / → | Rewind / fast forward: tap to latch, hold to wind until released |
-| ⌘← / ⌘→ | Previous / next track |
+| ⌘← / ⌘→ (Ctrl on Windows) | Previous / next track |
 | ↑ / ↓ | Volume |
 | P | Pause |
 | E | Eject; again to load the next tape |
@@ -62,7 +68,7 @@ Turn the key clunks and motor whirr off in Playback > Mechanical Sounds.
 
 ## App icon
 
-`npx electron build/make-icon.js` remakes `build/icon.icns` and `build/icon.png` from the player pictures in `src/ui` and the cassette in `tape-template`. Run `npm run package` afterwards.
+`npx electron build/make-icon.js` remakes the icons in `build` from the player pictures in `src/ui` and the cassette in `tape-template`. Run `npm run package` afterwards.
 
 ## Tape template
 
@@ -70,4 +76,4 @@ Turn the key clunks and motor whirr off in Playback > Mechanical Sounds.
 
 ## License
 
-[GPL v3](LICENSE)
+[GPL v3](LICENSE). The bundled PT Mono font has its own [Open Font License](src/ui/PTMono-OFL.txt).
