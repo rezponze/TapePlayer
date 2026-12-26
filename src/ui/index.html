@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'">
+<title>TapePlayer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="stage" id="stage">
+  <div class="player" id="player">
+    <div class="tape" id="tape">
+      <canvas id="still" aria-hidden="true"></canvas>
+      <canvas id="moving" role="img" aria-label="Cassette tape"></canvas>
+    </div>
+    <div class="glass" aria-hidden="true"></div>
+    <button type="button" class="door" id="door" aria-pressed="false" aria-label="Close-up of the tape" title="Close-up (Z)"></button>
+
+    <div class="counter" id="counter" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+    <div class="led" id="led" aria-hidden="true"></div>
+
+    <div role="group" aria-label="Tape player keys">
+      <button type="button" class="key" data-key="play" aria-label="Play" aria-pressed="false" title="Play (Space)"><i></i></button>
+      <button type="button" class="key" data-key="rew" aria-label="Rewind" aria-pressed="false" title="Rewind: click to latch, or hold (←)"><i></i></button>
+      <button type="button" class="key" data-key="ff" aria-label="Fast forward" aria-pressed="false" title="Fast forward: click to latch, or hold (→)"><i></i></button>
+      <button type="button" class="key" data-key="stop" aria-label="Stop" title="Stop (Space)"><i></i></button>
+      <button type="button" class="key" data-key="eject" aria-label="Eject" title="Eject (E)"><i></i></button>
+      <button type="button" class="key" data-key="pause" aria-label="Pause" aria-pressed="false" title="Pause (P)"><i></i></button>
+    </div>
+  </div>
+  <div class="drag" aria-hidden="true"></div>
+
+  <section class="notice" id="notice" hidden>
+    <h2 id="notice-title"></h2>
+    <p id="notice-text"></p>
+    <button type="button" id="choose">Choose albums folder</button>
+  </section>
+</main>
+
+<aside class="inlay" id="inlay" aria-label="Track list" inert>
+  <div class="paper">
+    <header>
+      <h1 id="inlay-title"></h1>
+      <p id="inlay-artist"></p>
+    </header>
+    <div class="scroll">
+      <ol id="tracks"></ol>
+      <footer><span id="inlay-count"></span><span id="inlay-total"></span></footer>
+      <img id="cover" alt="" draggable="false" hidden>
+    </div>
+  </div>
+</aside>
+
+<section class="bar" aria-label="Track controls">
+  <div class="skip">
+    <button type="button" class="mini" data-key="prev" aria-label="Previous track" title="Previous track (⌘←)">
+      <svg viewBox="0 0 32 20"><path d="M6 3h3v14H6zM26 3v14L11 10z"/></svg></button>
+    <button type="button" class="mini" data-key="next" aria-label="Next track" title="Next track (⌘→)">
+      <svg viewBox="0 0 32 20"><path d="M6 3v14l15-7zM23 3h3v14h-3z"/></svg></button>
+  </div>
+  <div class="now">
+    <p id="now-title" aria-live="polite"></p>
+    <p id="now-count"></p>
+  </div>
+  <div class="seek">
+    <span id="elapsed">0:00</span>
+    <input type="range" id="seek" min="0" max="1" step="0.1" value="0" aria-label="Position in track">
+    <span id="duration">0:00</span>
+  </div>
+  <label class="volume"><span>Volume</span><input type="range" id="volume" min="0" max="1" step="0.01" value="0.8"></label>
+  <button type="button" class="tab" id="tracks-toggle" aria-expanded="false" aria-controls="inlay" title="Track list (T)">Tracks</button>
+</section>
+
+<script src="cassette.js"></script>
+<script src="mechanics.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

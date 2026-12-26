@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TapePlayer cassette template. Edit the "label" and "text" layers, and the fill of "shell-colour".
+     Do not move anything else: the app draws its turning reels and tape exactly over them. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1600" width="2400" height="1600">
+  <defs>
+    <linearGradient id="shell-light" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".08" stop-color="#fff" stop-opacity=".04"/>
+      <stop offset=".75" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".4"/>
+    </linearGradient>
+    <linearGradient id="label-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".14"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9bcbe"/><stop offset="1" stop-color="#55585b"/>
+    </linearGradient>
+    <clipPath id="label-shape"><path d="M446 332H1954L1998 376V1022L1954 1066H446L401 1022V376Z"/></clipPath>
+    <clipPath id="window-shape"><rect x="1009" y="654" width="380" height="128" rx="4"/></clipPath>
+  </defs>
+
+  <rect id="background" width="2400" height="1600" fill="#c9ccc9"/>
+
+  <g id="label" clip-path="url(#label-shape)">
+    <!-- Put your artwork here. It shows inside x 401 to 1998, y 332 to 1066. -->
+    <rect id="paper" x="401" y="332" width="1597" height="734" fill="#f2eee3"/>
+    <rect id="colour-band" x="401" y="640" width="1597" height="226" fill="#1f7fb5"/>
+    <path id="writing-lines" d="M480 470H1920M480 560H1920" fill="none" stroke="#1b1c1d" stroke-opacity=".35" stroke-width="3"/>
+  </g>
+  <g id="text" fill="#1b1c1d" font-family="Helvetica, Arial, sans-serif">
+    <text id="title" x="1200" y="452" font-size="84" font-weight="bold" text-anchor="middle">ALBUM TITLE</text>
+    <text id="artist" x="1200" y="543" font-size="60" text-anchor="middle">Artist</text>
+    <text id="side" x="538" y="796" font-size="124" font-weight="bold" text-anchor="middle" fill="#fff">A</text>
+    <text id="small-print" x="1200" y="990" font-size="36" text-anchor="middle">All songs written and performed by Artist</text>
+  </g>
+
+  <g id="cassette">
+    <!-- The shell has an opening for the label. -->
+    <path id="shell-shadow" fill="#000" fill-opacity=".22" fill-rule="evenodd" d="M366 262H2060Q2118 262 2118 320V1346Q2118 1404 2060 1404H366Q308 1404 308 1346V320Q308 262 366 262ZM446 332H1954L1998 376V1022L1954 1066H446L401 1022V376Z"/>
+    <path id="shell-colour" fill="#232527" fill-rule="evenodd" d="M366 240H2034Q2092 240 2092 298V1312Q2092 1370 2034 1370H366Q308 1370 308 1312V298Q308 240 366 240ZM446 332H1954L1998 376V1022L1954 1066H446L401 1022V376Z"/>
+    <path id="shell-shading" fill="url(#shell-light)" fill-rule="evenodd" d="M366 240H2034Q2092 240 2092 298V1312Q2092 1370 2034 1370H366Q308 1370 308 1312V298Q308 240 366 240ZM446 332H1954L1998 376V1022L1954 1066H446L401 1022V376Z"/>
+    <path id="shell-edge" d="M366 243H2034Q2089 243 2089 298V1312Q2089 1367 2034 1367H366Q311 1367 311 1312V298Q311 243 366 243Z" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="5"/>
+    <path id="label-shading" d="M446 332H1954L1998 376V1022L1954 1066H446L401 1022V376Z" fill="url(#label-light)"/>
+    <path id="label-recess" d="M446 332H1954L1998 376V1022L1954 1066H446L401 1022V376Z" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="7"/>
+    <g id="foot">
+      <path d="M610 1112H1790L1846 1367H554Z" fill="#fff" fill-opacity=".045"/>
+      <path d="M554 1367L610 1112H1790L1846 1367" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="6"/>
+      <path d="M612 1118H1788" stroke="#fff" stroke-opacity=".16" stroke-width="4"/>
+    </g>
+    <g id="holes" fill="#08090a">
+      <circle cx="775" cy="1300" r="42"/><circle cx="1625" cy="1300" r="42"/>
+      <rect x="915" y="1249" width="66" height="66" rx="6"/><rect x="1419" y="1249" width="66" height="66" rx="6"/>
+    </g>
+    <g id="reel-housing">
+      <rect x="675" y="609" width="1050" height="290" rx="145" fill="#1b1d1f"/>
+      <rect x="678" y="612" width="1044" height="284" rx="142" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="4"/>
+      <rect x="1003" y="648" width="392" height="140" rx="8" fill="#000"/>
+      <rect id="window" x="1009" y="654" width="380" height="128" rx="4" fill="#6a5a4e"/>
+      <path id="scale" d="M1015 806V832M1077 806V820M1138 806V820M1200 806V832M1262 806V820M1323 806V820M1385 806V832" stroke="#fff" stroke-opacity=".35" stroke-width="4"/>
+      <circle cx="834" cy="754" r="345" fill="#0a0a0b" clip-path="url(#window-shape)"/>
+    </g>
+    <g id="reel-left" transform="translate(834 754)">
+      <circle r="104" fill="#000" fill-opacity=".45"/>
+      <circle r="92.6" fill="#0a0b0c"/>
+      <circle r="88.7" fill="none" stroke="#dddbd8" stroke-width="7.8"/>
+      <g fill="#dddbd8">
+      <path d="M87 -15.3L69.4 -11.1Q63.9 -9.7 63.4 -4.6V4.6Q63.9 9.7 69.4 11.1L87 15.3Z" transform="rotate(0)"/>
+      <path d="M87 -15.3L69.4 -11.1Q63.9 -9.7 63.4 -4.6V4.6Q63.9 9.7 69.4 11.1L87 15.3Z" transform="rotate(60)"/>
+      <path d="M87 -15.3L69.4 -11.1Q63.9 -9.7 63.4 -4.6V4.6Q63.9 9.7 69.4 11.1L87 15.3Z" transform="rotate(120)"/>
+      <path d="M87 -15.3L69.4 -11.1Q63.9 -9.7 63.4 -4.6V4.6Q63.9 9.7 69.4 11.1L87 15.3Z" transform="rotate(180)"/>
+      <path d="M87 -15.3L69.4 -11.1Q63.9 -9.7 63.4 -4.6V4.6Q63.9 9.7 69.4 11.1L87 15.3Z" transform="rotate(240)"/>
+      <path d="M87 -15.3L69.4 -11.1Q63.9 -9.7 63.4 -4.6V4.6Q63.9 9.7 69.4 11.1L87 15.3Z" transform="rotate(300)"/>
+      </g>
+    </g>
+    <g id="reel-right" transform="translate(1561 754)">
+      <circle r="104" fill="#000" fill-opacity=".45"/>
+      <circle r="92.6" fill="#0a0b0c"/>
+      <circle r="88.7" fill="none" stroke="#dddbd8" stroke-width="7.8"/>
+      <g fill="#dddbd8">
+      <path d="M87 -15.3L69.4 -11.1Q63.9 -9.7 63.4 -4.6V4.6Q63.9 9.7 69.4 11.1L87 15.3Z" transform="rotate(0)"/>
+      <path d="M87 -15.3L69.4 -11.1Q63.9 -9.7 63.4 -4.6V4.6Q63.9 9.7 69.4 11.1L87 15.3Z" transform="rotate(60)"/>
+      <path d="M87 -15.3L69.4 -11.1Q63.9 -9.7 63.4 -4.6V4.6Q63.9 9.7 69.4 11.1L87 15.3Z" transform="rotate(120)"/>
+      <path d="M87 -15.3L69.4 -11.1Q63.9 -9.7 63.4 -4.6V4.6Q63.9 9.7 69.4 11.1L87 15.3Z" transform="rotate(180)"/>
+      <path d="M87 -15.3L69.4 -11.1Q63.9 -9.7 63.4 -4.6V4.6Q63.9 9.7 69.4 11.1L87 15.3Z" transform="rotate(240)"/>
+      <path d="M87 -15.3L69.4 -11.1Q63.9 -9.7 63.4 -4.6V4.6Q63.9 9.7 69.4 11.1L87 15.3Z" transform="rotate(300)"/>
+      </g>
+    </g>
+    <g id="screw-1" transform="translate(372 304)">
+      <circle r="30" fill="#000" fill-opacity=".55"/>
+      <circle r="25" fill="url(#metal)"/>
+      <path d="M-15 -3.5H-3.5V-15H3.5V-3.5H15V3.5H3.5V15H-3.5V3.5H-15Z" fill="#141516" transform="rotate(23)"/>
+    </g>
+    <g id="screw-2" transform="translate(2028 304)">
+      <circle r="30" fill="#000" fill-opacity=".55"/>
+      <circle r="25" fill="url(#metal)"/>
+      <path d="M-15 -3.5H-3.5V-15H3.5V-3.5H15V3.5H3.5V15H-3.5V3.5H-15Z" fill="#141516" transform="rotate(46)"/>
+    </g>
+    <g id="screw-3" transform="translate(372 1306)">
+      <circle r="30" fill="#000" fill-opacity=".55"/>
+      <circle r="25" fill="url(#metal)"/>
+      <path d="M-15 -3.5H-3.5V-15H3.5V-3.5H15V3.5H3.5V15H-3.5V3.5H-15Z" fill="#141516" transform="rotate(69)"/>
+    </g>
+    <g id="screw-4" transform="translate(2028 1306)">
+      <circle r="30" fill="#000" fill-opacity=".55"/>
+      <circle r="25" fill="url(#metal)"/>
+      <path d="M-15 -3.5H-3.5V-15H3.5V-3.5H15V3.5H3.5V15H-3.5V3.5H-15Z" fill="#141516" transform="rotate(92)"/>
+    </g>
+    <g id="screw-5" transform="translate(1200 1186)">
+      <circle r="30" fill="#000" fill-opacity=".55"/>
+      <circle r="25" fill="url(#metal)"/>
+      <path d="M-15 -3.5H-3.5V-15H3.5V-3.5H15V3.5H3.5V15H-3.5V3.5H-15Z" fill="#141516" transform="rotate(115)"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+
+# Personal music and reference pictures
+/albums/
+/images/
