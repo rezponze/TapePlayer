@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="build/icon.png" width="256" alt="A cassette player with a mix tape inside, in front of orange and red stripes">
+</p>
+
 # TapePlayer
 
 An MP3 player but the albums are tapes.
@@ -58,7 +62,7 @@ Turn the key clunks and motor whirr off in Playback > Mechanical Sounds.
 
 ## App icon
 
-`npx electron build/make-icon.js` remakes `build/icon.icns` from the player pictures in `src/ui` and the cassette in `tape-template`. Run `npm run package` afterwards.
+`npx electron build/make-icon.js` remakes `build/icon.icns` and `build/icon.png` from the player pictures in `src/ui` and the cassette in `tape-template`. Run `npm run package` afterwards.
 
 ## Tape template
 

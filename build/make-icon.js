@@ -1,4 +1,4 @@
-// Makes build/icon.icns from the player in src/ui with a cassette from tape-template inside.
+// Makes build/icon.icns and build/icon.png from the player in src/ui with a cassette from tape-template inside.
 // Run: npx electron build/make-icon.js
 const { app, BrowserWindow } = require('electron');
 const { execFileSync } = require('child_process');
@@ -121,6 +121,7 @@ app.whenReady().then(async () => {
       fs.writeFileSync(path.join(set, `icon_${s}x${s}@2x.png`), png[s * 2], 'base64');
     }
     execFileSync('iconutil', ['-c', 'icns', set, '-o', OUT]);
+    fs.writeFileSync(path.join(__dirname, 'icon.png'), png[512], 'base64'); // shown in the README
     console.log('wrote', OUT);
     app.exit(0);
   } catch (err) {
