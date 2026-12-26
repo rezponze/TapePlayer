@@ -4,10 +4,12 @@ const path = require('node:path');
 const { Readable } = require('node:stream');
 const { readAlbums } = require('./albums');
 
+const MAC = process.platform === 'darwin';
 const UI = path.join(__dirname, 'ui');
 const TYPES = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.mp3': 'audio/mpeg',
   '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.avif': 'image/avif',
+  '.ttf': 'font/ttf',
 };
 
 let win = null;
@@ -126,16 +128,16 @@ const send = (name, value) => win?.webContents.send('command', name, value);
 function buildMenu() {
   const sounds = readSettings().sounds !== false;
   Menu.setApplicationMenu(Menu.buildFromTemplate([
-    { role: 'appMenu' },
+    ...(MAC ? [{ role: 'appMenu' }] : []),
     {
       label: 'File',
       submenu: [
-        { label: 'Choose Albums Folder…', accelerator: 'Cmd+O', click: chooseFolder },
-        { label: 'Show Albums in Finder', enabled: !!albumsRoot(), click: () => shell.openPath(albumsRoot()) },
+        { label: 'Choose Albums Folder…', accelerator: 'CmdOrCtrl+O', click: chooseFolder },
+        { label: MAC ? 'Show Albums in Finder' : 'Show Albums Folder', enabled: !!albumsRoot(), click: () => shell.openPath(albumsRoot()) },
         { label: 'Edit Track Order…', enabled: !!currentId, click: editAlbum },
-        { label: 'Reload Albums', accelerator: 'Cmd+R', click: () => win?.webContents.reload() },
+        { label: 'Reload Albums', accelerator: 'CmdOrCtrl+R', click: () => win?.webContents.reload() },
         { type: 'separator' },
-        { role: 'close' },
+        { role: MAC ? 'close' : 'quit' },
       ],
     },
     {
@@ -153,10 +155,10 @@ function buildMenu() {
       label: 'Playback',
       submenu: [
         { label: 'Play or Stop', click: () => send('toggle') },
-        { label: 'Previous Track', accelerator: 'Cmd+Left', click: () => send('prev') },
-        { label: 'Next Track', accelerator: 'Cmd+Right', click: () => send('next') },
+        { label: 'Previous Track', accelerator: 'CmdOrCtrl+Left', click: () => send('prev') },
+        { label: 'Next Track', accelerator: 'CmdOrCtrl+Right', click: () => send('next') },
         { type: 'separator' },
-        { label: 'Track List', accelerator: 'Cmd+T', click: () => send('tracks') },
+        { label: 'Track List', accelerator: 'CmdOrCtrl+T', click: () => send('tracks') },
         { label: 'Close-Up', click: () => send('close') },
         {
           label: 'Mechanical Sounds', type: 'checkbox', checked: sounds,
@@ -172,7 +174,7 @@ function buildMenu() {
 function createWindow() {
   win = new BrowserWindow({
     width: 1040, height: 940, minWidth: 420, minHeight: 520,
-    title: 'TapePlayer', titleBarStyle: 'hiddenInset', backgroundColor: '#141617', show: false,
+    title: 'TapePlayer', titleBarStyle: MAC ? 'hiddenInset' : 'default', backgroundColor: '#141617', show: false,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), backgroundThrottling: false },
   });
   win.once('ready-to-show', () => win.show());
@@ -196,4 +198,4 @@ app.whenReady().then(() => {
   createWindow();
   app.on('activate', () => { if (!win) createWindow(); });
 });
-app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
+app.on('window-all-closed', () => { if (!MAC) app.quit(); });

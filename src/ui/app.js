@@ -571,6 +571,9 @@ if ('mediaSession' in navigator) {
 }
 
 (async () => {
+  if (!navigator.userAgent.includes('Mac')) {
+    document.querySelectorAll('[title*="⌘"]').forEach((el) => { el.title = el.title.replace('⌘', 'Ctrl+'); });
+  }
   $('volume').value = localStorage.getItem('volume') ?? 0.8;
   toggleClose(!!localStorage.getItem('close'));
   if (window.innerWidth >= 860) toggleInlay(true);

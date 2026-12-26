@@ -1,4 +1,6 @@
 /* Materials come from the player and the cassette: black plastic, brushed metal, white keys. */
+/* macOS has PT Mono; other systems use this copy. */
+@font-face { font-family: "PT Mono Bundled"; src: url(PTMono.ttf); }
 :root {
   --hue: 40; /* stripe colour (OKLCH hue), replaced by the main colour of the album's label */
   --vivid: 1; /* lower for muted labels */
@@ -11,7 +13,7 @@
   --print-dim: #98a2a7;
   --needle: #d8452f;
   --inlay-w: 350px;
-  --mono: "PT Mono", Menlo, Monaco, monospace;
+  --mono: "PT Mono", "PT Mono Bundled", Menlo, Monaco, monospace;
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 -.12'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
 }
 * { box-sizing: border-box; margin: 0; }

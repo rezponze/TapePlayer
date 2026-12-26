@@ -1,4 +1,4 @@
-// Makes build/icon.icns and build/icon.png from the player in src/ui with a cassette from tape-template inside.
+// Makes build/icon.icns (Mac), build/icon.ico (Windows) and build/icon.png (README) from the player in src/ui with a cassette from tape-template inside.
 // Run: npx electron build/make-icon.js
 const { app, BrowserWindow } = require('electron');
 const { execFileSync } = require('child_process');
@@ -65,11 +65,14 @@ async function compose(sources, Cassette, crop) {
   // Apple's icon grid: an 824 px rounded square centred on a 1024 px canvas.
   const shape = new Path2D();
   shape.roundRect(100, 100, 824, 824, 185);
-  const render = (size) => {
+  const render = (size, zoom = 1) => {
     const c = Object.assign(document.createElement('canvas'), { width: size, height: size });
     const g = c.getContext('2d');
     const k = size / 1024;
     g.scale(k, k);
+    g.translate(512, 512);
+    g.scale(zoom, zoom);
+    g.translate(-512, -512);
     g.imageSmoothingQuality = 'high';
     g.save();
     g.shadowColor = 'rgba(0,0,0,.3)';
@@ -100,18 +103,39 @@ async function compose(sources, Cassette, crop) {
     g.drawImage(player, x, bottom - height, width, height);
     return c.toDataURL('image/png').split(',')[1];
   };
-  return Object.fromEntries([64, 128, 256, 512, 1024].map((s) => [s, render(s)]));
+  const set = (sizes, zoom) => Object.fromEntries(sizes.map((s) => [s, render(s, zoom)]));
+  // Windows icons fill their square, without the margin Apple asks for.
+  return { mac: set([64, 128, 256, 512, 1024]), win: set([16, 24, 32, 48, 64, 128, 256], 1.2) };
 }
 
 // Width of the player and position of its foot in the icon. The speaker grille runs off the top.
 const CROP = { width: 610, bottom: 880 };
+
+// An .ico file is a small directory followed by the PNGs.
+function makeIco(pngs) {
+  const images = Object.entries(pngs).map(([size, data]) => [Number(size), Buffer.from(data, 'base64')]);
+  const head = Buffer.alloc(6 + 16 * images.length);
+  head.writeUInt16LE(1, 2);
+  head.writeUInt16LE(images.length, 4);
+  let offset = head.length;
+  images.forEach(([size, data], i) => {
+    const at = 6 + 16 * i;
+    head[at] = head[at + 1] = size % 256; // 0 means 256
+    head.writeUInt16LE(1, at + 4);
+    head.writeUInt16LE(32, at + 6);
+    head.writeUInt32LE(data.length, at + 8);
+    head.writeUInt32LE(offset, at + 12);
+    offset += data.length;
+  });
+  return Buffer.concat([head, ...images.map(([, data]) => data)]);
+}
 
 app.whenReady().then(async () => {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'tapeplayer-icon-'));
   try {
     const win = new BrowserWindow({ show: false, width: 1000, height: 700 });
     await win.loadURL('about:blank');
-    const png = await win.webContents.executeJavaScript(
+    const { mac: png, win: ico } = await win.webContents.executeJavaScript(
       `(() => { ${read('src/ui/cassette.js', 'utf8')}\nreturn (${compose})(${JSON.stringify(images)}, Cassette, ${JSON.stringify(CROP)}); })()`);
     const set = path.join(tmp, 'icon.iconset');
     fs.mkdirSync(set);
@@ -122,6 +146,7 @@ app.whenReady().then(async () => {
     }
     execFileSync('iconutil', ['-c', 'icns', set, '-o', OUT]);
     fs.writeFileSync(path.join(__dirname, 'icon.png'), png[512], 'base64'); // shown in the README
+    fs.writeFileSync(path.join(__dirname, 'icon.ico'), makeIco(ico));
     console.log('wrote', OUT);
     app.exit(0);
   } catch (err) {

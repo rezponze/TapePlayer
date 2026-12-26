@@ -1,0 +1,52 @@
+# Builds the Windows app, checks that it plays, and keeps the tested zip as an artifact.
+name: Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['src/**', 'build/**', 'test/**', 'package*.json', '.github/workflows/windows.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: Get the code
+        # Plain git, because this repository uses SHA-256 object names.
+        shell: bash
+        run: |
+          git clone "https://github.com/$GITHUB_REPOSITORY" .
+          git checkout "$GITHUB_SHA"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm run package -- win32 x64
+      - name: Check that it plays
+        shell: pwsh
+        run: |
+          $p = Start-Process node -ArgumentList 'test/smoke.js','dist/TapePlayer-win32-x64/TapePlayer.exe','dist/screenshots' -NoNewWindow -PassThru
+          $null = $p.Handle
+          while (-not $p.HasExited -and -not (Test-Path dist/screenshots/playing.png)) { Start-Sleep -Milliseconds 200 }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $image = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+          [System.Drawing.Graphics]::FromImage($image).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+          New-Item -ItemType Directory -Force dist/screenshots | Out-Null
+          $image.Save("$PWD/dist/screenshots/desktop.png")
+          $p.WaitForExit()
+          exit $p.ExitCode
+      - name: Zip the tested app
+        shell: pwsh
+        run: Compress-Archive dist/TapePlayer-win32-x64 dist/TapePlayer-windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-app
+          path: dist/TapePlayer-windows-x64.zip
+          compression-level: 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: dist/screenshots
